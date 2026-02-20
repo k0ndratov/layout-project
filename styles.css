@@ -1,4 +1,101 @@
-* {
+:root {
+  --left-sidebar-width: 100px;
+  --right-sidebar-width: 50px;
+}
+
+html {
   background-color: black;
   color: white;
+}
+
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+.left-sidebar {
+  border: 1px solid white;
+  flex-shrink: 0;
+  background-color: lightsalmon;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+
+  &[data-state="open"] {
+    width: var(--left-sidebar-width);
+
+    &>.left-sidebar-button {
+      width: 100%;
+    }
+  }
+}
+
+.content {
+  border: 1px solid white;
+  flex: 1 1 auto;
+  opacity: 0.2;
+}
+
+.app:has(.panel[data-maximized="true"])>.content {
+  display: none;
+}
+
+.right-sidebar {
+  flex-shrink: 0;
+  display: flex;
+  border: 1px solid white;
+  background-color: green;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+
+  &:has([data-state="open"]) {
+    width: auto;
+  }
+
+  &:has([data-maximized="true"]) {
+    flex-grow: 1;
+  }
+
+  &>.panel {
+    display: none;
+    position: relative;
+
+    &[data-state="open"] {
+      display: flex;
+      width: 500px;
+    }
+
+    &[data-maximized="true"] {
+      flex: 1 1 auto;
+      width: auto;
+    }
+
+    >.toggle-maximize-button {
+      position: absolute;
+      top: 0;
+      right: 0;
+    }
+  }
+
+  & .right-sidebar__controls {
+    display: flex;
+    flex-direction: column;
+
+    &>button {
+      width: var(--right-sidebar-width);
+    }
+  }
+
+  & .ai-chat {
+    background-color: pink;
+  }
+
+  & .history {
+    background-color: brown;
+  }
+
+  & .questions {
+    background-color: lightblue;
+  }
 }

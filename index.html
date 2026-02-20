@@ -1,13 +1,22 @@
 <head>
+  <link rel="stylesheet" href="reset.css">
   <link rel="stylesheet" href="styles.css">
 </head>
 <html>
-<div class="helloro">
-  <ul>
-    <li>hell</li>
-    <li>yes</li>
-    <li>arst</li>
-  </ul>
+<div class="app">
+  <div class="left-sidebar"><button id="left-sidebar-button" class="left-sidebar-button">G</button></div>
+  <div class="content"></div>
+  <div class="right-sidebar">
+    <div class="panel ai-chat">Hello, I am AI assistant!<button class="toggle-maximize-button">Max</button></div>
+    <div class="panel history">History block<button class="toggle-maximize-button">Max</button></div>
+    <div class="panel questions">QA!<button class="toggle-maximize-button">Max</button></div>
+    <div class="right-sidebar__controls">
+      <button id="ai-chat">AI</button><button id="history">Hi</button><button id="questions">QA</button>
+    </div>
+  </div>
 </div>
+
+<script src="content.js"></script>
+<script src="scripts.js"></script>
 
 </html>
